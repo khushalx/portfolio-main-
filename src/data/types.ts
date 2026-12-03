@@ -5,7 +5,7 @@ export type Project = {
   category: string;
   description: string;
   featured: boolean;
-  cover: "astro" | "longview" | "core" | "launch" | "rail" | "file" | "github" | "truck";
+  cover: "astro" | "core" | "launch" | "rail" | "file" | "github" | "truck";
   role?: string;
   url?: string;
   repository?: string;
