@@ -1,38 +1,23 @@
-# Chrome / black
+# Black, stars, and silver
 
-The reference direction combines deep black, sharp liquid-chrome reflections, tall metallic serif lettering for the name, and bold italic display type for section headings. Artwork appears through the whole page rather than as one isolated hero object.
+The current direction is a quiet black canvas, a sparse continuous starfield, confident geometric typography, and a few restrained silver accents. References inform the palette and materials rather than dictate a collection of objects.
 
 ## Typography
 
-- Name: Bodoni Moda Variable, medium weight, uppercase, tight spacing, with layered metallic bands and small glints.
-- Headings: Barlow Condensed, 800 italic, uppercase.
-- Navigation: Barlow Condensed, 600.
-- Body: Space Grotesk Variable.
+- Name and headings: self-hosted Syne Variable, upright, weight 700.
+- Body and navigation: self-hosted Manrope Variable.
+- The surname has one soft silver gradient. Other headings use solid white and grey, with no striped chrome, strokes, or glints over the letters.
 
-All fonts are self-hosted through Fontsource packages. The name remains selectable, accessible HTML text.
+The name remains selectable HTML. Fonts are supplied through Fontsource packages. Typography is shared by the home page, project covers, and project detail pages.
 
-## Artwork
+## Background
 
-Generated with the built-in `image_gen.imagegen` tool and copied into the repository. These are rendered image assets with subtle pointer motion, not interactive 3D models. The bust is an imagined sculpture, not a likeness of the portfolio owner.
+`src/components/starfield.tsx` renders 170 faint stars and a handful of four-point glints in a deterministic SVG. It is decorative, hidden from assistive technology, and fixed behind the page. There is no WebGL, continuous animation, or pointer tracking. The hero includes one faint circular rim at the edge of the composition.
 
-### Bust
+## Silver accents
 
-Output: `public/images/chrome/bust.png` (1133 × 1388, transparent PNG).
+`public/images/chrome/star.png` (1312 × 1199, transparent PNG) appears only as a small hero accent and a smaller contact accent. The previous bust and lattice have been removed.
 
-Prompt direction: A sculptural androgynous human head, neck, and upper chest cast entirely in polished mirror chrome. Shaved head, no hair or clothing, three-quarter view facing slightly left. Realistic anatomical form, dramatic deep black cavities and narrow white studio reflections. Strict black, silver, and white. A sophisticated physical sculpture rather than a toy or a robot. No stars, no typography. Isolated on a transparent background, with the whole silhouette contained inside the frame.
+The retained star was generated with the built-in `image_gen.imagegen` tool. Prompt direction: An isolated open-center five-point star made from thick, smoothly beveled mirror-chrome metal. Asymmetric long sharp swept points, strongest diagonal from lower left to upper right. Early-2000s cyber-fashion accessory, realistic physical depth and a subtle three-quarter angle. Black and silver reflections with narrow white studio light strips. Sharp and elegant rather than puffy. Transparent background with comfortable padding around the complete silhouette. No lettering.
 
-### Organic lattice
-
-Output: `public/images/chrome/lattice.png` (1536 × 1024 PNG).
-
-Prompt direction: Extreme close-up of an organic open-cell lattice formed from branching polished chrome ribbons. Irregular rounded triangular and polygonal holes, thick sculpted foreground branches with finer strands behind them. Jet black negative space through the holes. Razor-sharp silver highlights and black mirror reflections. Strictly silver, white, and black. Dense structure concentrated in the right two thirds with negative space toward the left. Landscape 3:2 composition, no typography.
-
-### Star
-
-Output: `public/images/chrome/star.png` (1312 × 1199, transparent PNG).
-
-Prompt direction: An isolated open-center five-point star made from thick, smoothly beveled mirror-chrome metal. Asymmetric long sharp swept points, strongest diagonal from lower left to upper right. Early-2000s cyber-fashion accessory, realistic physical depth and a subtle three-quarter angle. Black and silver reflections with narrow white studio light strips. Sharp and elegant rather than puffy. Transparent background with comfortable padding around the complete silhouette. No lettering.
-
-## Placement and motion
-
-The hero bust has loading priority. Lattice and star assets load lazily and are resized by Next Image. Decorative images have empty alternative text and are hidden from assistive technology. Pointer motion is limited and disabled for touch input and reduced-motion preferences. Text and links remain independent of the artwork.
+Next Image serves the star at responsive sizes. It has empty alternative text, is hidden from assistive technology, and never receives pointer input. Artwork stays clear of text and controls on desktop and mobile.

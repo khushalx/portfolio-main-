@@ -1,6 +1,6 @@
 # Khushal Dangar — Portfolio
 
-A black-and-silver portfolio focused on software, AI, and open source. Built with Next.js, TypeScript, and Motion. Self-hosted Bodoni Moda gives the name its sculptural serif silhouette; bold italic Barlow Condensed carries the headings, with Space Grotesk for body copy.
+A black-and-silver portfolio focused on software, AI, and open source. Built with Next.js, TypeScript, and Motion. Self-hosted Syne gives the name and headings a bold geometric silhouette, with Manrope for body copy.
 
 ## Develop
 
@@ -33,7 +33,7 @@ Project routes and next-project navigation are generated from project data. Only
 
 ## Visual system
 
-Chrome artwork runs throughout the site: a reflective sculpture in the hero, an organic metallic lattice in open source and about, and asymmetric stars in work and contact. These original rendered images are served locally through Next Image. They require no WebGL runtime. A small pointer-driven movement respects reduced-motion preferences. The sculpture is decorative artwork, not a portrait of Khushal. See [ART-DIRECTION.md](ART-DIRECTION.md) for assets, generation prompts, and typography details.
+A restrained starfield continues behind every page. It is a deterministic, decorative SVG rendered on the server, with no canvas or WebGL runtime. Two small silver stars accent the hero and contact sections, separated from text. The name uses a soft silver finish, and the headings use solid text. See [ART-DIRECTION.md](ART-DIRECTION.md) for asset and typography details.
 
 Project covers are original editorial artwork, rather than product screenshots. The Astroboat moon uses NASA’s Scientific Visualization Studio imagery from [Moon Phase and Libration, 2026](https://svs.gsfc.nasa.gov/5587/), stored in `public/images/moon-nasa.jpg`. Credit: NASA’s Scientific Visualization Studio; lunar terrain data from LRO.
 

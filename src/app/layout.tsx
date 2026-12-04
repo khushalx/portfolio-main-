@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bodoni-moda";
-import "@fontsource/barlow-condensed/800-italic.css";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/syne";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { ScrollProgress } from "@/components/motion";
 import { Analytics } from "@vercel/analytics/next";
+import { Starfield } from "@/components/starfield";
 
 const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://khushaldangar.vercel.app";
 export const metadata: Metadata = {
@@ -20,5 +19,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#050505", colorScheme: "dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><ScrollProgress />{children}<Analytics /></body></html>;
+  return <html lang="en" data-scroll-behavior="smooth"><body><Starfield /><a className="skip-link" href="#main">Skip to content</a><ScrollProgress />{children}<Analytics /></body></html>;
 }
