@@ -1,12 +1,9 @@
-import { Github, Linkedin } from "./brand-icons";
-import { Mail, Plus } from "lucide-react";
-import { contact } from "@/data/socials";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { socials, contact } from "@/data/socials";
 import { profile } from "@/data/profile";
 import { editorial } from "@/data/editorial";
 import { Reveal } from "./motion";
-import { CopyEmail } from "./copy-email";
-import { SilverAccent } from "./silver-accent";
 
 export function Footer() {
-  return <footer id="contact" className="contact section-space"><SilverAccent className="contact-silver" /><Reveal><p className="eyebrow"><span className="tiny-cross">+</span> LET’S MAKE SOMETHING USEFUL</p><div className="contact-composition"><h2>{editorial.contact.title}</h2><p>{editorial.contact.introduction}</p></div><div className="contact-actions"><a href={`mailto:${contact.email}`} className="primary-link"><Mail size={18} /> Say hello</a><CopyEmail email={contact.email} /><span className="contact-email">{contact.email}</span></div><div className="social-links"><a href="https://github.com/khushalx" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a><a href="https://www.linkedin.com/in/khushaldangar/" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn</a><a href={contact.x} target="_blank" rel="noopener noreferrer">X / Twitter</a></div></Reveal><div className="footer-bottom"><a className="footer-name" href="/">Khushal Dangar<span>© 2026</span></a><span>Built with care. Shared with curiosity.</span><a href="#top">Back to top <Plus size={16} /></a></div><div className="footer-signoff" aria-hidden="true">Stay curious. Keep building.<span>✦</span></div><span className="sr-only">{profile.footer}</span></footer>;
+  return <footer id="contact" className="contact section-space"><div className="contact-lightfield" aria-hidden="true" /><Reveal><div className="contact-top"><span className="field-label">CONTACT</span><ArrowUpRight size={58} strokeWidth={1.5} /></div><div className="contact-composition"><h2>{editorial.contact.title}</h2><div className="contact-bottom"><p>{editorial.contact.introduction}</p><div className="social-links">{socials.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer" key={link.label}>{link.label.toUpperCase()}<ArrowUpRight size={22} /></a>)}{contact.email && <a href={`mailto:${contact.email}`} aria-label={`Email Khushal Dangar at ${contact.email}`}>EMAIL<ArrowUpRight size={22} /></a>}{contact.x && <a href={contact.x} aria-label="Khushal Dangar on X (opens in a new tab)" target="_blank" rel="noopener noreferrer">X<ArrowUpRight size={22} /></a>}{contact.other.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer" key={link.label}>{link.label}<ArrowUpRight size={22} /></a>)}</div></div></div></Reveal><div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">BACK TO TOP<ArrowUp size={18} /></a></div></footer>;
 }

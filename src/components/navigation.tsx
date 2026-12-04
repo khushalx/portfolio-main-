@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const links = [{ label: "Work", id: "work" }, { label: "Open source", id: "open-source" }, { label: "About", id: "about" }, { label: "Contact", id: "contact" }];
+const links = ["Work", "About", "Experience", "Contact"];
 export function Navigation({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -30,10 +30,9 @@ export function Navigation({ home = true }: { home?: boolean }) {
   }, [open]);
 
   return <header className={`site-header ${open ? "menu-open" : ""}`}>
-    <Link className="wordmark" href="/" aria-label="Khushal Dangar home">kd<span>.</span></Link>
-    <span className="header-caption">An independent mind.<br />A collaborative spirit.</span>
-    <nav className="desktop-nav" aria-label="Main navigation">{links.map(item => <Link href={`${home ? "" : "/"}#${item.id}`} key={item.id}>{item.label}</Link>)}</nav>
-    <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    {open && <nav ref={menu} id="mobile-menu" className="mobile-nav" aria-label="Mobile navigation">{links.map(item => <Link key={item.id} href={`${home ? "" : "/"}#${item.id}`} onClick={() => setOpen(false)}>{item.label}</Link>)}</nav>}
+    <Link className="wordmark" href="/" aria-label="Khushal Dangar home">KD<span>®</span></Link>
+    <nav className="desktop-nav" aria-label="Main navigation">{links.map((item) => <Link href={`${home ? "" : "/"}#${item.toLowerCase()}`} key={item}>{item}{item === "Contact" && <ArrowUpRight size={13} />}</Link>)}</nav>
+    <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    {open && <nav ref={menu} id="mobile-menu" className="mobile-nav" aria-label="Mobile navigation">{links.map((item, i) => <Link key={item} href={`${home ? "" : "/"}#${item.toLowerCase()}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{item}<ArrowUpRight /></Link>)}</nav>}
   </header>;
 }

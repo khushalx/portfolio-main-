@@ -1,17 +1,16 @@
-import { Github } from "./brand-icons";
-import { Code2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { editorial } from "@/data/editorial";
-import { SilverAccent } from "./silver-accent";
+import { AtmosphericScene } from "./atmospheric-scene";
 
 export function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
-    <div className="hero-halo" aria-hidden="true" />
-    <SilverAccent className="hero-silver" />
+    <AtmosphericScene mode="silk" className="hero-lightform" />
     <div className="hero-copy">
-      <p className="eyebrow hero-eyebrow"><span className="tiny-cross">✦</span>{editorial.hero.eyebrow}</p>
-      <h1 id="hero-title" className="hero-name"><span>Khushal</span><span>Dangar<span className="name-period">.</span></span></h1>
-      <div className="hero-introduction"><p className="hero-intro">{editorial.hero.introduction}</p><div className="hero-actions"><a href="#work" className="primary-link">Explore my work<Code2 size={18} /></a><a href="https://github.com/khushalx" target="_blank" rel="noopener noreferrer" className="secondary-link"><Github size={18} />GitHub</a></div></div>
+      <p className="hero-eyebrow">{editorial.hero.eyebrow}</p>
+      <h1 id="hero-title"><span>{editorial.hero.lineOne}</span><span>{editorial.hero.lineTwo}</span></h1>
+      <p className="hero-intro">{editorial.hero.introduction}</p>
+      <div className="hero-actions"><a href="#work" className="primary-link">{editorial.hero.primaryAction}<ArrowDown size={19} /></a><a href="#about" className="secondary-link">{editorial.hero.secondaryAction}<ArrowUpRight size={19} /></a></div>
     </div>
-    <div className="hero-bottom"><p>Based in India. Building for the internet.</p><a href="#open-source">Curiosity without limits <span aria-hidden="true">✦</span></a></div>
+    <a className="hero-scroll" href="#work" aria-label="Scroll to work"><ArrowDown size={22} /></a>
   </section>;
 }

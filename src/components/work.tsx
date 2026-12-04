@@ -1,20 +1,18 @@
-import { Github } from "./brand-icons";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { ArrowUpRight, FolderCode, Braces, Gauge } from "lucide-react";
 import { projects } from "@/data/projects";
-import { editorial } from "@/data/editorial";
 import { ProjectCover } from "./project-cover";
 import { Reveal } from "./motion";
 
 export function Work() {
   return <section id="work" className="work section-space" aria-labelledby="work-title">
-    <Reveal className="section-heading"><div><p className="eyebrow">A FEW THINGS I’VE BUILT</p><h2 id="work-title">Selected<br /><span className="chrome-type">work.</span></h2></div><p>{editorial.work.introduction}</p></Reveal>
+    <Reveal className="section-heading"><h2 id="work-title">WORK<span className="heading-count"> / 08</span></h2><p>Selected projects across<br />{ " " }software, AI, and open source.</p></Reveal>
     <div className="project-gallery">{projects.filter(p => p.featured).map(project => <Reveal className={`exhibition exhibition-${project.cover}`} key={project.slug}>
-      <Link className="project-link" href={`/work/${project.slug}`} aria-label={`Explore ${project.title}`}><ProjectCover project={project} /><span className="project-hover">Explore project <Plus size={18} /></span></Link>
-      <div className="project-heading"><h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3><span className="project-category">{project.category}</span></div>
-      <p className="project-description">{project.description}</p><div className="project-tags">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+      <div className="project-heading"><div className="project-identity"><span className="project-number">{project.id}</span><h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3></div><span className="project-category">{project.category}</span></div>
+      <Link className="project-link" href={`/work/${project.slug}`} aria-label={`View ${project.title} project`}><ProjectCover project={project} /></Link>
+      <div className="exhibition-caption"><p>{project.description}</p><Link className="project-open" href={`/work/${project.slug}`}>VIEW PROJECT<ArrowUpRight size={22} /></Link></div>
     </Reveal>)}</div>
-    <div className="additional-work"><h3>Also on my workbench</h3><div className="other-projects">{projects.filter(p => !p.featured).map(project => <Link key={project.slug} href={`/work/${project.slug}`}><span>{project.title}</span><span>{project.category}</span><Plus size={19} /></Link>)}</div></div>
-    <a className="text-link work-github" href="https://github.com/khushalx?tab=repositories" target="_blank" rel="noopener noreferrer"><Github size={17} /> More experiments on GitHub</a>
+    <div className="additional-heading"><h3>MORE PROJECTS</h3><span>06 — 08</span></div>
+    <div className="other-projects">{projects.filter(p => !p.featured).map(project => <Reveal className="other-project" key={project.slug}><Link href={`/work/${project.slug}`}><div className="other-project-top"><span>{project.id}</span>{project.cover === "file" ? <FolderCode size={36} /> : project.cover === "github" ? <Braces size={36} /> : <Gauge size={36} />}</div><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="project-open">VIEW PROJECT<ArrowUpRight size={20} /></span></Link></Reveal>)}</div>
   </section>;
 }
