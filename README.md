@@ -1,6 +1,6 @@
 # Khushal Dangar — Portfolio
 
-A black-and-silver portfolio focused on software, AI, and open source. Built with Next.js, TypeScript, Motion, Three.js, and React Three Fiber. Typography is self-hosted Instrument Sans and Space Grotesk.
+A black-and-silver portfolio focused on software, AI, and open source. Built with Next.js, TypeScript, and Motion. Self-hosted Bodoni Moda gives the name its sculptural serif silhouette; bold italic Barlow Condensed carries the headings, with Space Grotesk for body copy.
 
 ## Develop
 
@@ -33,7 +33,7 @@ Project routes and next-project navigation are generated from project data. Only
 
 ## Visual system
 
-The hero uses a procedural chrome torus knot with a locally generated reflection environment. It has no external model, HDR, or image dependency. WebGL is lazy loaded, continuous rendering pauses offscreen or in hidden tabs, and DPR is capped at 1.5. Reduced-motion preferences use a static frame and disable smooth scrolling and transitions. CSS metallic rings remain as a fallback for unsupported or lost graphics contexts.
+Chrome artwork runs throughout the site: a reflective sculpture in the hero, an organic metallic lattice in open source and about, and asymmetric stars in work and contact. These original rendered images are served locally through Next Image. They require no WebGL runtime. A small pointer-driven movement respects reduced-motion preferences. The sculpture is decorative artwork, not a portrait of Khushal. See [ART-DIRECTION.md](ART-DIRECTION.md) for assets, generation prompts, and typography details.
 
 Project covers are original editorial artwork, rather than product screenshots. The Astroboat moon uses NASA’s Scientific Visualization Studio imagery from [Moon Phase and Libration, 2026](https://svs.gsfc.nasa.gov/5587/), stored in `public/images/moon-nasa.jpg`. Credit: NASA’s Scientific Visualization Studio; lunar terrain data from LRO.
 
@@ -47,4 +47,4 @@ Canonical metadata, Open Graph URLs, robots, and the sitemap default to the publ
 
 ## Verification
 
-Production build and TypeScript checks, browser checks at desktop and mobile widths, project routes, mobile navigation, contact actions, and metadata are used to verify this redesign. No Lighthouse score is claimed. Procedural rendering may vary across GPUs; measure performance on real mobile devices when needed.
+Production build and TypeScript checks, browser checks at desktop and mobile widths, project routes, mobile navigation, contact actions, and metadata are used to verify this redesign. No Lighthouse score is claimed.

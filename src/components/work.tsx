@@ -5,10 +5,11 @@ import { projects } from "@/data/projects";
 import { editorial } from "@/data/editorial";
 import { ProjectCover } from "./project-cover";
 import { Reveal } from "./motion";
+import { ChromeArt } from "./chrome-art";
 
 export function Work() {
   return <section id="work" className="work section-space" aria-labelledby="work-title">
-    <Reveal className="section-heading"><div><p className="eyebrow">A FEW THINGS I’VE BUILT</p><h2 id="work-title">{editorial.work.title}</h2></div><p>{editorial.work.introduction}</p></Reveal>
+    <ChromeArt kind="star" className="work-star" /><Reveal className="section-heading"><div><p className="eyebrow">A FEW THINGS I’VE BUILT</p><h2 id="work-title">Selected<br /><span className="chrome-type">work.</span></h2></div><p>{editorial.work.introduction}</p></Reveal>
     <div className="project-gallery">{projects.filter(p => p.featured).map(project => <Reveal className={`exhibition exhibition-${project.cover}`} key={project.slug}>
       <Link className="project-link" href={`/work/${project.slug}`} aria-label={`Explore ${project.title}`}><ProjectCover project={project} /><span className="project-hover">Explore project <Plus size={18} /></span></Link>
       <div className="project-heading"><h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3><span className="project-category">{project.category}</span></div>

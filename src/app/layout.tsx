@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource/barlow-condensed/800-italic.css";
+import "@fontsource/barlow-condensed/600.css";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import { ScrollProgress } from "@/components/motion";
