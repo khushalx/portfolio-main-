@@ -22,6 +22,7 @@ function VisibleRegion({ region, reduced }: Pick<SceneProps, "region" | "reduced
 
 const membraneVertex = `
   uniform float uTime;
+  uniform vec3 uPulse;
   uniform float uScroll;
   uniform vec2 uPointer;
   uniform float uCurtain;
@@ -29,7 +30,7 @@ const membraneVertex = `
   varying vec2 vUv;
   varying vec3 vNormal;
   vec3 surface(vec2 p) {
-    float t = uTime * 0.17;
+    float t = uTime * 0.32;
     float u = p.x;
     float v = p.y;
     vec3 q;
@@ -42,7 +43,15 @@ const membraneVertex = `
       q.z += sin(u * 8.5 - v * 3.1 - t) * 0.48;
       q.z += sin(v * 5.0 + u * 5.0 + t * 0.4) * 0.19;
       q.y += sin(u * 2.0 + t) * 0.12 + uScroll * 0.2;
-      q.z += uPointer.x * u * 0.22 + uPointer.y * v * 0.19;
+      q.z += uPointer.x * u * 0.5 + uPointer.y * v * 0.34;
+      q.y += uPointer.y * 0.21 + sin(v * 3.0 + t) * uPointer.x * 0.14;
+      // Use the projected surface so a ripple starts directly under the tap.
+      vec4 clip = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
+      vec2 aspect = vec2(projectionMatrix[1][1] / projectionMatrix[0][0], 1.0);
+      float radius = length((clip.xy / clip.w - uPulse.xy) * aspect);
+      float front = radius - uPulse.z * 0.96;
+      q.z += 0.095 * sin(front * 22.0) * exp(-front * front * 16.0 - uPulse.z * 1.6);
+      q.z += 0.025 * sin(14.0 * v + 4.0 * u + t);
     } else {
       q.x = u * 6.8;
       q.y = v * 2.6;
@@ -84,7 +93,16 @@ const membraneFragment = `
     float fineFold = 0.97 + 0.03 * sin(vUv.y * 105.0 + vUv.x * 18.0);
     float sheen = (0.025 + key * 0.19 + silk * 0.32 + strip * 0.55 + rim * 0.85 + softbox * 0.7 + whiteStrip * 0.55) * fineFold;
     sheen *= 1.0 - darkBand * 0.48;
-    float edge = smoothstep(0.0, 0.055, vUv.y) * (1.0 - smoothstep(0.93, 1.0, vUv.y));
+    // A fine brushed grain follows the folds. Suppress it where threads
+    // become smaller than a pixel to avoid shimmering at oblique angles.
+    float fiber = vUv.y * 157.0 + 1.5 * sin(vUv.x * 8.0);
+    float thread = cos(fiber * 6.28318) * (1.0 - smoothstep(0.12, 0.48, fwidth(fiber)));
+    float highlight = reflection.x + reflection.y * 0.4 - 0.15;
+    sheen = pow(sheen, 1.65) * (0.96 + 0.19 * thread);
+    sheen += 0.65 * exp(-abs(highlight) * 63.0);
+    float selvedge = min(vUv.y, 1.0 - vUv.y);
+    sheen += 0.6 * exp(-selvedge * 230.0);
+    float edge = smoothstep(0.0, 0.003, selvedge);
     float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
     float alpha = (0.93 + rim * 0.07) * edge * ends;
     if (uCurtain > 0.5) {
@@ -102,14 +120,29 @@ const membraneFragment = `
 function Membrane({ mode, reduced, progress }: Pick<SceneProps, "mode" | "reduced" | "progress">) {
   const material = useRef<THREE.ShaderMaterial>(null);
   const viewport = useThree(state => state.viewport);
-  const uniforms = useMemo(() => ({ uTime: { value: 1.7 }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2() }, uCurtain: { value: mode === "curtain" ? 1 : 0 } }), [mode]);
+  const uniforms = useMemo(() => ({ uTime: { value: 1.7 }, uPulse: { value: new THREE.Vector3(0, 0, 10) }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2() }, uCurtain: { value: mode === "curtain" ? 1 : 0 } }), [mode]);
   const elapsed = useRef(1.7);
+  const canvas = useThree(state => state.gl.domElement);
+  useEffect(() => {
+    if (reduced || mode !== "silk") return;
+    function pulse(event: PointerEvent) {
+      const rect = canvas.getBoundingClientRect();
+      uniforms.uPulse.value.set(
+        2 * (event.clientX - rect.left) / rect.width - 1,
+        1 - 2 * (event.clientY - rect.top) / rect.height,
+        0
+      );
+    }
+    canvas.addEventListener("pointerdown", pulse);
+    return () => canvas.removeEventListener("pointerdown", pulse);
+  }, [canvas, reduced, mode, uniforms]);
   useFrame((state, dt) => {
     if (!material.current || reduced) return;
     elapsed.current += Math.min(dt, 0.05);
     material.current.uniforms.uTime.value = elapsed.current;
+    material.current.uniforms.uPulse.value.z += Math.min(dt, 0.05);
     material.current.uniforms.uScroll.value = THREE.MathUtils.lerp(material.current.uniforms.uScroll.value, progress.current, 0.035);
-    material.current.uniforms.uPointer.value.lerp(state.pointer, 0.025);
+    material.current.uniforms.uPointer.value.lerp(state.pointer, 1 - Math.exp(-4 * dt));
   });
   return <mesh position={mode === "silk" ? [0.7, -0.1, 0] : [0, 0, 0]} rotation={mode === "silk" ? [-0.22, -0.08, 0.32] : [0, 0, -0.06]} scale={mode === "silk" && viewport.aspect < 1.2 ? 0.9 : 1.08}>
     <planeGeometry args={[1, 1, 260, 100]} />
@@ -167,7 +200,8 @@ const particleVertex = `
     p.y += cos(t * 0.6 + aSeed.y * 15.0) * drift;
     p.z += sin(t + aSeed.z * 14.0) * drift;
     float distanceToCursor = length(p.xy - uPointer * vec2(1.4, 2.8));
-    p.x += (1.0 - smoothstep(0.0, 0.8, distanceToCursor)) * (aSeed.x - 0.5) * 0.2;
+    float scatter = 1.0 - smoothstep(0.0, 0.68, distanceToCursor);
+    p.xy += scatter * (aSeed.xy - 0.5) * 0.48;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = clamp((0.45 + aSeed.x * 0.9) * 18.0 / -mv.z, 0.7, 2.8) * uDpr;
@@ -200,14 +234,14 @@ function Figure({ reduced, progress }: Pick<SceneProps, "reduced" | "progress">)
   const group = useRef<THREE.Group>(null);
   const elapsed = useRef(0);
   const dpr = useThree(state => state.gl.getPixelRatio());
-  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2(4, 4) }, uDpr: { value: dpr } }), [dpr]);
+  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2() }, uDpr: { value: dpr } }), [dpr]);
   useFrame((state, dt) => {
     if (reduced || !material.current || !group.current) return;
     elapsed.current += Math.min(dt, 0.05);
     material.current.uniforms.uTime.value = elapsed.current;
     material.current.uniforms.uScroll.value = progress.current;
-    material.current.uniforms.uPointer.value.lerp(state.pointer, 0.025);
-    group.current.rotation.y = -0.3 + Math.sin(elapsed.current * 0.1) * 0.09 + state.pointer.x * 0.06;
+    material.current.uniforms.uPointer.value.lerp(state.pointer, 1 - Math.exp(-4 * dt));
+    group.current.rotation.y = -0.3 + Math.sin(elapsed.current * 0.1) * 0.13 + material.current.uniforms.uPointer.value.x * 0.22;
   });
   return <group ref={group} rotation={[0, -0.3, -0.035]} position={[0, 0.2, 0]} scale={1.25}><points>
     <bufferGeometry><bufferAttribute attach="attributes-position" args={[points.position, 3]} /><bufferAttribute attach="attributes-aSeed" args={[points.seed, 3]} /></bufferGeometry>
