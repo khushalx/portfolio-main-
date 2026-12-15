@@ -30,11 +30,14 @@ The home page and all eight project detail pages are prerendered. `typecheck` ge
 | --- | --- |
 | `src/data/profile.ts` | Bio, caption, capabilities, portrait, footer copy |
 | `src/data/projects.ts` | Eight projects, descriptions, verified links, technologies, screenshots, case studies |
+| `src/data/contributions.ts` | Verified merged pull requests rendered as the ledger on the OPEN SOURCE detail page |
 | `src/data/experience.ts` | Roles, organizations, dates, visible descriptions |
 | `src/data/education.ts` | University, program, dates |
 | `src/data/socials.ts` | LinkedIn, GitHub, email, X, additional contact links |
 | `src/data/types.ts` | Shared content types |
 | `src/data/editorial.ts` | Headings, hero copy, contact invitation, display names |
+
+The open-source ledger is data-driven from `contributions.ts`. Each entry records a merged pull request in an external repository (organization name, project, PR number, title, summary, merge date, diff stats, topics, and URL); the stats strip, HoloViz feature block, and grouped lists are computed from that array. Open pull requests and personal repositories are intentionally excluded. Update the array and the stats follow automatically.
 
 Official email and X links are configured in `socials.ts`; the optional portrait remains `null`. Unconfirmed project technologies, images, and case studies are empty arrays; project/repository links are omitted unless supplied. Missing links and case-study sections are omitted. Add actual values to enable them. All featured projects and the three additional projects have functional local detail pages.
 
