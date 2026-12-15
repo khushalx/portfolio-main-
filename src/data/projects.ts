@@ -8,7 +8,7 @@ export const projects: Project[] = [
   },
   {
     id: "02", slug: "open-source", title: "OPEN SOURCE", category: "Community / Contributions", cover: "longview", featured: true,
-    description: "Contributions to open-source tools including Panel, pygit2, Guardana, and terminal-bro, through focused bug fixes, compatibility improvements, and maintainer review.",
+    description: "Merged contributions to HoloViz Panel, FOSSASIA Visdom, libgit2 pygit2, CHAOSS GrimoireLab, Guardana, sqlite-utils, pydash and more — focused fixes and features, reviewed upstream.",
     role: "Contributor", url: "https://github.com/khushalx?tab=overview", technologies: [], images: [], caseStudy: [],
   },
   {
